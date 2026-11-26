@@ -182,9 +182,14 @@ opción -P. Ex. *EXPOSE 8080*  or *EXPOSE 8080/udp*
 1. `USER` define el usuario por defecto del contenedor.  
 1. `VOLUME` crea un volumen que es compartido por los diferentes contenedores o con el *host*.  
 1. `WORKDIR` Indica el directorio de trabajo donde se ejecutarán los comandos que se indiquen con las directivas `RUN, CMD, ENTRYPOINT, COPY,ADD`.  
+1. `SHELL`: cuando necesitas cambiar el intérprete de comandos por defecto que ejecutan las instrucciones `RUN`, `CMD` y `ENTRYPOINT` (en su formato shell). 
+  - Por defecto, Docker utiliza `/bin/sh -c` en sistemas Linux.  
+    - Ej. `SHELL ["/bin/bash", "-o", "pipefail", "-c"]`, en windows: `SHELL ["powershell", "-Command", "$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`  
+  - **No afecta al formato `exec`**: Si escribes tus instrucciones `RUN`, `CMD` o `ENTRYPOINT` como arreglos JSON (ej. `RUN ["echo", "hola"]`), Docker ejecutará el binario directamente y ignorará lo que hayas definido en `SHELL`.
+  - Afecta a las sentencias que estan debajo. Se puede usar tantas veces como sea necesario.      
 
 *Syntax* : docker build [OPTIONS] PATH | URL | -   
-*Exmaple* :  `docker build -t tagName:latest .` (The dot is the path. It look for a Dockerfile file. It is posible define different path or link)
+*Exmaple* :  `docker build -t tagName:latest .` (The dot is the path. It look for a Dockerfile file. It is posible define different path or link)  
 `docker build -f Dockerfile-dev -t mi-imagen:dev .`: Construye una imagen desde un dockerfile con nombre diferente. Es necesario pasar la bandera `-f` para especificar el nombre del Dockerfile.  
 
 ### Executing multiple command
