@@ -181,6 +181,12 @@ opción -P. Ex. *EXPOSE 8080*  or *EXPOSE 8080/udp*
 1. `RUN` ejecuta comandos al construir la imagen y guarda el resultado como una nueva capa.  
 1. `USER` define el usuario por defecto del contenedor.  
 1. `VOLUME` crea un volumen que es compartido por los diferentes contenedores o con el *host*.  
+  ``` dockerfile
+      # Declarar /data como punto de montaje de volumen
+      VOLUME /data
+  ``` 
+   - **Ejecuta con un volumen anónimo (por defecto)**. Si inicias el contenedor sin especificar un volumen, Docker crea automáticamente un volumen sin nombre(nombre aleatorio) y copia dentro del volumen el contenido que tiene la carpeta (punto de montaje).  
+   - **Ejecuta con un volumen con nombre (recomendado)**. Puedes sobrescribir este comportamiento al iniciar el contenedor usando la bandera `-v` para que el volumen sea fácil de administrar y reutilizar. Si se ejecuta con la bandera `-v` y el volumen no esta creado, se crea automaticamente con el nombre especificado (ej. mi_volumen). Ej. `docker run --name app2 -v mi_volumen:/data mi-contenedor`.  
 1. `WORKDIR` Indica el directorio de trabajo donde se ejecutarán los comandos que se indiquen con las directivas `RUN, CMD, ENTRYPOINT, COPY,ADD`.  
 1. `SHELL`: cuando necesitas cambiar el intérprete de comandos por defecto que ejecutan las instrucciones `RUN`, `CMD` y `ENTRYPOINT` (en su formato shell). 
   - Por defecto, Docker utiliza `/bin/sh -c` en sistemas Linux.  
